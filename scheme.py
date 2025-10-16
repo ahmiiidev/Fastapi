@@ -1,19 +1,41 @@
 from pydantic import BaseModel , EmailStr
-from typing import Optional
-
-#---------------------------------------------------------------------------
-#                           Pydantic of data define
-#---------------------------------------------------------------------------
+from typing import Optional,List
 
 class pydata(BaseModel):
 
+    title : str
+    body : str
+
+class pydatabase(pydata):
+    class Config:
+        from_atributes = True
+class pydataupdate(BaseModel):
+
+    title : Optional[str] = None
+    body : Optional[str] = None
+
+
+
+class pyUsers(BaseModel):
+
     name : str
     email : EmailStr
-    passwd : str
+    password : str
 
-class pydataupdate(BaseModel):
-    
-    name : Optional[str] = None
-    email : Optional[EmailStr] = None
-    passwd : Optional[str] = None
+class ShowUser(BaseModel):
 
+    name : str
+    email : EmailStr
+    BlogUse : List[pydata]
+
+    class Config:
+        from_attributes=True
+
+
+class showblog(BaseModel):
+
+    title : str
+    body : str
+    UsersUse : ShowUser
+    class Config:
+        from_attributes = True     
