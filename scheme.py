@@ -38,4 +38,15 @@ class showblog(BaseModel):
     body : str
     UsersUse : ShowUser
     class Config:
-        from_attributes = True     
+        from_attributes = True   
+
+class Login(BaseModel):
+    Username: str
+    passwd: str  
+
+class Token(BaseModel):
+    access_token : str
+    token_type : str
+
+class Tokendata(BaseModel):
+    hash_passwd : Optional[str] = None
